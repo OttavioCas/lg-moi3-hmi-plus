@@ -34,7 +34,7 @@ final class VehicleReadings {
     private static final String[] TYRE_WHEEL_KEYS={"frontLeft","frontRight","rearLeft","rearRight"};
     private static final String[] TYRE_WHEEL_NAMES={"Front left","Front right","Rear left","Rear right"};
     private static final String CHARGING_SIGNAL="charging.current", FUEL_RANGE="range.fuel",
-        ELECTRIC_RANGE="range.electric", OIL_LEVEL_SIGNAL="oil.level";
+        ELECTRIC_RANGE="range.electric", PRIMARY_ENGINE="range.primaryEngine", SECONDARY_ENGINE="range.secondaryEngine", OIL_LEVEL_SIGNAL="oil.level";
     static final String TORQUE_NM="drive.torque", NORMALIZED_TORQUE="drive.torque.normalized",
                         SAMPLED_TORQUE="drive.torque.sampled";
     static final String CURRENT_GEAR_SIGNAL="gear.current";
@@ -100,6 +100,23 @@ final class VehicleReadings {
 
     private static Dial rangeLevel(double value,String unit,double maximum){
         return Double.isFinite(value)?dial(value,unit,0,maximum,0):none(unit,0,maximum);
+    }
+
+    /** Row labels from the reported engine types; petrol and electric until they arrive. */
+    static String[] rangeLabels(Map<?,?> feed){
+        return new String[]{rangeLabel(feed,PRIMARY_ENGINE,"tile.range.fuel"),rangeLabel(feed,SECONDARY_ENGINE,"tile.range.electric")};
+    }
+
+    private static String rangeLabel(Map<?,?> feed,String id,String fallback){
+        String type=usable(feed,id);
+        if(type==null)return fallback;
+        switch(type){ // DSICarKombi.BCENGINETYPE_*
+            case "1":case "6":case "7":return "tile.range.fuel";
+            case "3":return "tile.range.electric";
+            case "8":return "tile.range.cng";
+            case "9":return "tile.range.lpg";
+            default:return fallback;
+        }
     }
 
     static String rangeScale(Dial[] rows){
@@ -386,7 +403,7 @@ final class VehicleReadings {
             case INSTANT_CONSUMPTION:return Collections.singletonList(consumptionSignal(kind));
             case FUEL:return Arrays.asList("fuel","soc","fuel.remaining","battery.remainingEnergy");
             case CHARGING_CURRENT:return Collections.singletonList(CHARGING_SIGNAL);
-            case RANGE:return Arrays.asList(FUEL_RANGE,ELECTRIC_RANGE);
+            case RANGE:return Arrays.asList(FUEL_RANGE,ELECTRIC_RANGE,PRIMARY_ENGINE,SECONDARY_ENGINE);
             case OIL_LEVEL:return Collections.singletonList(OIL_LEVEL_SIGNAL);
             case TYRE_BATTERY:return TYRE_BATTERY_IDS;
             case STATUS:return Arrays.asList("lights","doors","climate");

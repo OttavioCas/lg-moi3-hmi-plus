@@ -16,6 +16,8 @@ import org.dsi.ifc.carcomfort.RDKViewOptions;
 import org.dsi.ifc.carhybrid.BatteryControlChargeState;
 import org.dsi.ifc.carhybrid.DSICarHybrid;
 import org.dsi.ifc.carhybrid.DSICarHybridListener;
+import org.dsi.ifc.carkombi.BCConfiguration;
+import org.dsi.ifc.carkombi.BCViewOptions;
 import org.dsi.ifc.carkombi.DSICarKombi;
 import org.dsi.ifc.carkombi.DSICarKombiListener;
 import org.dsi.ifc.carvehiclestates.DSICarVehicleStates;
@@ -33,6 +35,8 @@ final class VehicleLevelSources {
     static final String CHARGING_CURRENT = "charging.current";
     static final String FUEL_RANGE = "range.fuel";
     static final String ELECTRIC_RANGE = "range.electric";
+    static final String PRIMARY_ENGINE = "range.primaryEngine";
+    static final String SECONDARY_ENGINE = "range.secondaryEngine";
     static final String OIL_LEVEL = "oil.level";
     private static final long RETRY_MS = 5000;
 
@@ -50,6 +54,8 @@ final class VehicleLevelSources {
         book.define(CHARGING_CURRENT, "Charging current", "DSI.CarHybrid.BatteryControlChargeState.current");
         book.define(FUEL_RANGE, "Fuel range", "DSI.CarKombi.BCCurrentRange1");
         book.define(ELECTRIC_RANGE, "Electric range", "DSI.CarKombi.BCCurrentRange2");
+        book.define(PRIMARY_ENGINE, "Primary engine type", "DSI.CarKombi.BCViewOptions.configuration.primaryEngineType");
+        book.define(SECONDARY_ENGINE, "Secondary engine type", "DSI.CarKombi.BCViewOptions.configuration.secondaryEngineType");
         book.define(OIL_LEVEL, "Engine oil level", "DSI.CarVehicleStates.OilLevelData.level");
         String[] wheels = {"FrontLeft", "FrontRight", "RearLeft", "RearRight"};
         for (int i = 0; i < wheels.length; i++) {
@@ -59,8 +65,8 @@ final class VehicleLevelSources {
         charging = new Source(DSICarHybrid.class, DSICarHybridListener.class,
             new int[]{DSICarHybrid.ATTR_BATTERYCONTROLCHARGESTATE}, this::chargingListener, CHARGING_CURRENT);
         range = new Source(DSICarKombi.class, DSICarKombiListener.class,
-            new int[]{DSICarKombi.ATTR_BCCURRENTRANGE1, DSICarKombi.ATTR_BCCURRENTRANGE2},
-            this::rangeListener, FUEL_RANGE, ELECTRIC_RANGE);
+            new int[]{DSICarKombi.ATTR_BCCURRENTRANGE1, DSICarKombi.ATTR_BCCURRENTRANGE2, DSICarKombi.ATTR_BCVIEWOPTIONS},
+            this::rangeListener, FUEL_RANGE, ELECTRIC_RANGE, PRIMARY_ENGINE, SECONDARY_ENGINE);
         oil = new Source(DSICarVehicleStates.class, DSICarVehicleStatesListener.class,
             new int[]{DSICarVehicleStates.ATTR_OILLEVELDATA}, this::oilListener, OIL_LEVEL);
         tyreBattery = new Source(DSICarComfort.class, DSICarComfortListener.class,
@@ -97,6 +103,17 @@ final class VehicleLevelSources {
 
             @Override public void updateBCCurrentRange2(CarBCCurrentRange value, int flag) {
                 distance(ELECTRIC_RANGE, value, flag);
+            }
+
+            /** Range 1 and 2 follow the primary and secondary engine, whatever they burn. */
+            @Override public void updateBCViewOptions(BCViewOptions value, int flag) {
+                BCConfiguration engines = value == null ? null : value.configuration;
+                engine(PRIMARY_ENGINE, engines == null ? null : engines.primaryEngineType, flag);
+                engine(SECONDARY_ENGINE, engines == null ? null : engines.secondaryEngineType, flag);
+            }
+
+            private void engine(String id, Integer type, int flag) {
+                binding.observe(id, type, "type", flag, type != null);
             }
 
             private void distance(String id, CarBCCurrentRange value, int flag) {

@@ -186,7 +186,7 @@ Use **Speed** to match the instrument cluster or **Real vehicle speed** for the 
 | Short-term battery | Average battery consumption for the short-term trip, when available. |
 | Long-term fuel | Average fuel consumption for the long-term trip, when available. |
 | Long-term battery | Average battery consumption for the long-term trip, when available. |
-| Range | Estimated gasoline and electric driving distances on a shared scale. |
+| Range | Estimated driving distance per energy source (gasoline, electric, CNG or LPG) on a shared scale. |
 | Engine oil level | Oil level on the vehicle’s eight-step scale. For oil temperature, open **Temperatures**. |
 
 | Range · example distances | Engine oil level · example reading |

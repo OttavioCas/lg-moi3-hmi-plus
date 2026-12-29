@@ -89,14 +89,13 @@ final class PerformancePage {
     private static final String[] TEMPERATURE_ROW_LABELS={"tile.temperature.gearbox","tile.temperature.oil","tile.temperature.coolant"};
     private static final String[] ENGINE_STATE_LABELS={"tile.temperature.engineCold","tile.temperature.engineWarming","tile.temperature.engineReady"};
     private static final String[] FUEL_ROW_LABELS={"tile.fuel","tile.battery"};
-    private static final String[] RANGE_ROW_LABELS={"tile.range.fuel","tile.range.electric"};
     private static final String[] OIL_LEVEL_ROW_LABELS={"tile.oilLevel.scale"};
 
     static String[] levelLabels(int kind){
         switch(kind){
             case VehicleReadings.FUEL:return FUEL_ROW_LABELS;
             case TEMPERATURE_SUMMARY:return TEMPERATURE_ROW_LABELS;
-            case VehicleReadings.RANGE:return RANGE_ROW_LABELS;
+            case VehicleReadings.RANGE:return VehicleReadings.rangeLabels(LiveTileSource.dialFeed);
             case VehicleReadings.OIL_LEVEL:return OIL_LEVEL_ROW_LABELS;
             default:return null;
         }
@@ -1359,6 +1358,11 @@ final class PerformancePage {
                     updateLevel(i,text,row.valid?row.fraction/1000.0:Double.NaN,accent);
                 }
                 if(kind==VehicleReadings.RANGE){
+                    String[] labels=levelLabels(kind);
+                    for(int i=0;i<labels.length;i++){
+                        String label=TileText.text(labels[i]);
+                        if(!label.equals(levelLabels[i].get_text()))levelLabels[i].set_text(label);
+                    }
                     String scale=VehicleReadings.rangeScale(rows);
                     if(!scale.equals(levelAmounts[0].get_text()))levelAmounts[0].set_text(scale);
                     boolean showScale=!scale.isEmpty();

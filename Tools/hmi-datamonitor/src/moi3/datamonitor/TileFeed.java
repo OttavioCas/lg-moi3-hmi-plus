@@ -16,7 +16,7 @@ public final class TileFeed {
         "rsi.engine.relativePressure","rsi.engine.maxPressure","rsi.engine.power","rsi.engine.absolutePressure",
         "consumption.current.primary","consumption.short.primary","consumption.short.secondary","consumption.long.primary","consumption.long.secondary"));}
     static {CORE.addAll(Arrays.asList("dsi.vehicleSpeed","dsi.clusterSpeed","dsi.esp.oversteer","dsi.esp.understeer","fuel.remaining","battery.remainingEnergy",SignalBook.NORMALIZED_TORQUE,SignalBook.SAMPLED_TORQUE,"consumption.current"));}
-    static {CORE.addAll(Arrays.asList("charging.current","range.fuel","range.electric","oil.level"));}
+    static {CORE.addAll(Arrays.asList("charging.current","range.fuel","range.electric","range.primaryEngine","range.secondaryEngine","oil.level"));}
     static {
         CORE.addAll(Arrays.asList(SignalBook.TYRE_TARGET_IDS));
         CORE.addAll(Arrays.asList(SignalBook.TYRE_STATUS_IDS));
@@ -135,7 +135,7 @@ public final class TileFeed {
             String key=id+".",state=out.get(key+"state");if(state==null)continue;
             if(id.equals("recuperation")||id.equals("drive.torque")||id.equals(SignalBook.NORMALIZED_TORQUE)||id.equals(SignalBook.SAMPLED_TORQUE)||id.equals("generator.load")||
                id.equals("fuel.remaining")||id.equals("battery.remainingEnergy")||id.equals("boardnet.voltage")||id.equals("gear.recommended")||
-               id.equals("charging.current")||id.equals("range.fuel")||id.equals("range.electric")||id.equals("oil.level")||
+               id.equals("charging.current")||id.startsWith("range.")||id.equals("oil.level")||
                id.equals("dsi.vehicleSpeed")||id.equals("dsi.clusterSpeed")||id.startsWith("dsi.esp.")||id.startsWith("rsi.engine.")||id.startsWith("consumption.")||
                id.startsWith(SignalBook.TYRE_TARGET_PREFIX)||id.startsWith(SignalBook.TYRE_STATUS_PREFIX)||
                id.startsWith(SignalBook.TYRE_BATTERY_PREFIX)){held.remove(id);continue;}

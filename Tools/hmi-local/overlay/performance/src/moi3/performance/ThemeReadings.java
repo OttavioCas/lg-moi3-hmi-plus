@@ -325,7 +325,7 @@ final class ThemeReadings {
 
     private static void vehicleLevels(int kind, Map<?, ?> feed, ThemeData data, ThemeData.Words words) {
         VehicleReadings.Dial[] rows = VehicleReadings.levels(feed, kind);
-        String[] labels = PerformancePage.levelLabels(kind);
+        String[] labels = kind == VehicleReadings.RANGE ? VehicleReadings.rangeLabels(feed) : PerformancePage.levelLabels(kind);
         data.begin(ThemeData.ROWS2, rows.length);
         for (int i = 0; i < rows.length; i++) {
             VehicleReadings.Dial row = rows[i];

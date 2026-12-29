@@ -10,7 +10,7 @@ import java.util.*;
  */
 final class SportSources {
     /** DSI ids fed by VehicleSources from the DynamicVehicleInfoHighFrequent callback (rpm/power/etc. already work). */
-    static final String[] DSI_IDS={"rpm","power","pressure","voltage","gearbox","dsi.power.kw","dsi.pedal","dsi.accel.lateral","dsi.accel.longitudinal","dsi.wheelAngle"};
+    static final String[] DSI_IDS={"rpm","power","pressure","voltage","gearbox","dsi.power.kw","dsi.torque","dsi.pedal","dsi.accel.lateral","dsi.accel.longitudinal","dsi.wheelAngle"};
     /**
      * tile: id the dials read. fallback: SignalBook id of the DSI sibling. unit/scale: canonical unit and factor applied to the
      * raw DSI number (assumption, flagged in the flags text). min/max: physical plausibility of the CANONICAL value; applied to

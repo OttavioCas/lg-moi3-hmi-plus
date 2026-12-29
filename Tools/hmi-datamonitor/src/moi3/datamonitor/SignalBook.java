@@ -62,7 +62,9 @@ public final class SignalBook {
         add(SAMPLED_TORQUE,"Sampled normalized drive torque","NativeCache.Gateway_77");
         add("generator.load","Generator utilization (percent inferred)","BEM_02.BEM_DFM");
         // Raw DSI siblings of the RSI sport signals (see SportSources.TABLE); same DSI callback as rpm.
-        add("dsi.power.kw","Output power (DSI)","DSI.High.currentOutputPower");add("dsi.pedal","Accelerator position (DSI)","DSI.High.acceleratorPosition");
+        add("dsi.power.kw","Output power (DSI)","DSI.High.currentOutputPower");
+        add("dsi.torque","Engine torque (DSI)","DSI.High.currentTorque");
+        add("dsi.pedal","Accelerator position (DSI)","DSI.High.acceleratorPosition");
         add("dsi.accel.lateral","Lateral acceleration (DSI)","DSI.High.lateralAcceleration");add("dsi.accel.longitudinal","Longitudinal acceleration (DSI)","DSI.High.longitudinalAcceleration");
         add("dsi.wheelAngle","Wheel angle (DSI)","DSI.High.wheelAngle");
     }

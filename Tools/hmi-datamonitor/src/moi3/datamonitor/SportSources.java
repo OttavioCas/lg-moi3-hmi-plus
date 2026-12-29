@@ -29,6 +29,8 @@ final class SportSources {
         new Row("sport.pressure","pressure","bar",1,0.3,6.3,true,false,"DSI absChargingAirPressure, unit assumed bar"),
         // RSI kW is 0 while the pedal is pressed (CAN Motor_29 raw power 0); DSI sibling may be the same zero.
         new Row("sport.power","dsi.power.kw","kW",1,0,1227,true,true,"DSI currentOutputPower, unit assumed kW"),
+        // Engine-only torque, unlike the combined hybrid drive.torque; no RSI sibling is known.
+        new Row("sport.torque","dsi.torque","Nm",1,0,600,true,true,"DSI currentTorque, unit assumed Nm; engine-only"),
         // Fast DSI siblings, disabled until the live session confirms unit and scale against RSI (RSI: lateral g, longitudinal m/s^2).
         new Row("accel.lateral","dsi.accel.lateral","g",1,-1.27,1.27,false,false,"DSI lateralAcceleration, g assumed (donor ASLTargetSportHmi treats lateral as g, longitudinal as m/s^2)"),
         new Row("accel.longitudinal","dsi.accel.longitudinal","m/s^2",1,-16,16,false,false,"DSI longitudinalAcceleration, m/s^2 assumed"),

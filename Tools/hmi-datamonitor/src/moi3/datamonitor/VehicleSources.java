@@ -13,7 +13,7 @@ import java.util.*;
 
 /** Visibility-owned subscriptions; existing factory DSI notifications are only observed. */
 final class VehicleSources {
-    private static final String[] DSI_IDS={"rpm","power","pressure","voltage","gearbox","dsi.power.kw","dsi.pedal","dsi.accel.lateral","dsi.accel.longitudinal","dsi.wheelAngle",
+    private static final String[] DSI_IDS={"rpm","power","pressure","voltage","gearbox","dsi.power.kw","dsi.torque","dsi.pedal","dsi.accel.lateral","dsi.accel.longitudinal","dsi.wheelAngle",
         DrivingDynamics.SPEED,DrivingDynamics.CLUSTER_SPEED,DrivingDynamics.OVERSTEER,DrivingDynamics.UNDERSTEER};
     static final Class<?> OBSERVED_LISTENER=DSICarVehicleStatesListener.class;
     final SignalBook book;
@@ -81,6 +81,7 @@ final class VehicleSources {
                             if(wanted.contains("power"))raw("power",v.powermeter,flag);
                             if(wanted.contains("pressure"))raw("pressure",v.absChargingAirPressure,flag);
                             if(wanted.contains("dsi.power.kw"))raw("dsi.power.kw",v.currentOutputPower,flag);
+                            if(wanted.contains("dsi.torque"))raw("dsi.torque",v.currentTorque,flag);
                             if(wanted.contains("dsi.pedal"))raw("dsi.pedal",v.acceleratorPosition,flag);
                             if(wanted.contains("dsi.accel.lateral"))raw("dsi.accel.lateral",v.lateralAcceleration,flag);
                             if(wanted.contains("dsi.accel.longitudinal"))raw("dsi.accel.longitudinal",v.longitudinalAcceleration,flag);

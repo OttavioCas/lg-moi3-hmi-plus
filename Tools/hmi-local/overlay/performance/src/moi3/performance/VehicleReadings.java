@@ -37,6 +37,8 @@ final class VehicleReadings {
         ELECTRIC_RANGE="range.electric", OIL_LEVEL_SIGNAL="oil.level";
     static final String TORQUE_NM="drive.torque", NORMALIZED_TORQUE="drive.torque.normalized",
                         SAMPLED_TORQUE="drive.torque.sampled";
+    /** Engine-only torque (DSI currentTorque via SportSources), fallback for non-hybrid cars with no combined drive.torque. */
+    static final String ENGINE_TORQUE="sport.torque";
     static final String CURRENT_GEAR_SIGNAL="gear.current";
     private static final String[] NORMALIZED_TORQUE_SOURCES={NORMALIZED_TORQUE,SAMPLED_TORQUE};
     private VehicleReadings(){}
@@ -132,10 +134,12 @@ final class VehicleReadings {
             Double normalized=freshNumber(feed,signal,"normalized");
             if(normalized!=null&&Math.abs(normalized)<=509&&normalized==Math.rint(normalized))return signal;
         }
+        // Non-hybrid cars have no combined drive.torque and no native sampler; fall back to engine-only DSI torque.
+        if(freshNumber(feed,ENGINE_TORQUE,"Nm")!=null)return ENGINE_TORQUE;
         return null;
     }
 
-    static int torqueAxis(String signal){return signal==null||TORQUE_NM.equals(signal)?500:509;}
+    static int torqueAxis(String signal){return signal==null||TORQUE_NM.equals(signal)||ENGINE_TORQUE.equals(signal)?500:509;}
 
     // ---- dials ---------------------------------------------------------------------------------------------------------
     /** One dial reading. fraction is 0..1000 for the Instruments widget, clamped to the axis. */
@@ -314,7 +318,7 @@ final class VehicleReadings {
                 String signal=torqueSignal(feed);
                 int axis=torqueAxis(signal);
                 if(signal==null)return none("",-axis,axis);
-                String unit=TORQUE_NM.equals(signal)?"Nm":SAMPLED_TORQUE.equals(signal)?"Norm. sample":"Normalized";
+                String unit=TORQUE_NM.equals(signal)?"Nm":ENGINE_TORQUE.equals(signal)?"Nm (engine)":SAMPLED_TORQUE.equals(signal)?"Norm. sample":"Normalized";
                 return dial(number(feed,signal),unit,-axis,axis,0);
             }
             case GENERATOR:{
@@ -369,7 +373,7 @@ final class VehicleReadings {
             case 1:return Arrays.asList("boardnet.voltage","voltage");
             case OUTSIDE:return Arrays.asList("outside.temperature");
             case CAR_TORQUE:
-            case TORQUE:return Arrays.asList(TORQUE_NM,NORMALIZED_TORQUE,SAMPLED_TORQUE);
+            case TORQUE:return Arrays.asList(TORQUE_NM,NORMALIZED_TORQUE,SAMPLED_TORQUE,ENGINE_TORQUE);
             case GENERATOR:return Arrays.asList("generator.load");
             case WHEEL:return Arrays.asList("frontWheelAngle");
             case BRAKE:return Arrays.asList("brakePressure");

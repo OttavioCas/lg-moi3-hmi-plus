@@ -10,7 +10,7 @@ public final class TileFeed {
     private static volatile java.util.function.LongConsumer torqueReader;
     static volatile String temperaturePreference="";
     static volatile String pressurePreference="",distancePreference="",speedPreference="";
-    private static final Set<String> CORE=new HashSet<String>(Arrays.asList("outside.temperature","drive.torque","generator.load","heading","altitude","sport.power","sport.pressure","accel.lateral","accel.longitudinal","frontWheelAngle","steeringWheelAngle","brakePressure","acceleratorPosition","recuperation","rpm","power","pressure","voltage","gearbox","oil","coolant","fl","fr","rl","rr","tfl","tfr","trl","trr"));
+    private static final Set<String> CORE=new HashSet<String>(Arrays.asList("outside.temperature","drive.torque","generator.load","heading","altitude","sport.power","sport.pressure","sport.torque","accel.lateral","accel.longitudinal","frontWheelAngle","steeringWheelAngle","brakePressure","acceleratorPosition","recuperation","rpm","power","pressure","voltage","gearbox","oil","coolant","fl","fr","rl","rr","tfl","tfr","trl","trr"));
     /** Must equal RsiVehicleDecoder.IDS (test_rsi_vehicle checks); not referenced so TileFeed stays dependency-free. */
     static {CORE.addAll(Arrays.asList("fuel","soc","boardnet.voltage","elec","yaw","gear.current","gear.recommended","gear.mode","gear.reverse","pdc","cta","lights","doors","climate",
         "rsi.engine.relativePressure","rsi.engine.maxPressure","rsi.engine.power","rsi.engine.absolutePressure",
@@ -118,7 +118,7 @@ public final class TileFeed {
     static final long FOREVER=-1,FAST_MS=FOREVER;
     private static final Map<String,long[]> POLICY=new HashMap<String,long[]>();
     static {
-        for(String id:new String[]{"rpm","power","pressure","sport.power","sport.pressure","accel.lateral","accel.longitudinal","frontWheelAngle","heading","elec","yaw","pdc","cta"})
+        for(String id:new String[]{"rpm","power","pressure","sport.power","sport.pressure","sport.torque","accel.lateral","accel.longitudinal","frontWheelAngle","heading","elec","yaw","pdc","cta"})
             POLICY.put(id,new long[]{FAST_MS,FAST_MS});
     }
     /** Slow signals (temperatures, tyres, voltage, SoC, altitude, gear, lights, doors, climate): hold unlimited. */
